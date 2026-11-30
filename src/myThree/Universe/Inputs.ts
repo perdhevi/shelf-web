@@ -18,7 +18,9 @@ export default class Inputs extends EventEmitter {
     }
     setupListener() {
         window.addEventListener('keydown', (evt) => {
-            //console.log('keydown', evt.code);
+            // composedPath includes inputs inside the FAQ widget's Shadow DOM.
+            if (evt.composedPath().some((node) => node instanceof HTMLElement &&
+                (node.matches('input, textarea, select, button') || node.isContentEditable))) return;
             if(this.univ.animating) return; 
             switch (evt.code) {
                 case "KeyW":
@@ -43,7 +45,9 @@ export default class Inputs extends EventEmitter {
         });
 
         window.addEventListener('keyup', (evt) => {
-            //console.log('keyup', evt.code);
+            // composedPath includes inputs inside the FAQ widget's Shadow DOM.
+            if (evt.composedPath().some((node) => node instanceof HTMLElement &&
+                (node.matches('input, textarea, select, button') || node.isContentEditable))) return;
             if(this.univ.animating) return; 
             switch (evt.code) {
                 case "KeyW":
