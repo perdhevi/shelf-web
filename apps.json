@@ -10,8 +10,19 @@
       "repo": "../lander-web",
       "baseEnv": "LANDER_BASE",
       "links": [
-        { "href": "https://perdhevi1.itch.io/landed", "label": "Unreal remake on itch.io" }
+        {
+          "href": "https://perdhevi1.itch.io/landed",
+          "label": "Unreal remake on itch.io"
+        }
       ]
+    },
+    {
+      "slug": "neurons-to-attention",
+      "title": "From one neuron to attention",
+      "kicker": "Interactive · AI explainer",
+      "summary": "Six stages from a single neuron to next-token sampling, with live sliders and real arithmetic.",
+      "thumbnail": "thumbs/neurons-to-attention.webp",
+      "needs": "Any modern browser"
     }
   ]
 }

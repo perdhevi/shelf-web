@@ -19,6 +19,15 @@ if (!existsSync(resolve(outDir, 'index.html'))) {
 }
 
 for (const app of apps) {
+  // Apps without a repo are static pages kept in public/<slug>/; Vite already copied them.
+  if (!app.repo) {
+    if (!existsSync(resolve(outDir, app.slug, 'index.html'))) {
+      console.error(`[${app.slug}] no repo and no public/${app.slug}/index.html`)
+      process.exit(1)
+    }
+    console.log(`\n[${app.slug}] static page from public/${app.slug}/`)
+    continue
+  }
   const repo = resolve(root, app.repo)
   if (!existsSync(resolve(repo, 'node_modules'))) {
     console.error(`[${app.slug}] ${repo} has no node_modules; run "npm install" there first.`)

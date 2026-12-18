@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "shelf.perdhevi.com: an index of the web apps I've built, each served from its own sub-path.",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

@@ -6,6 +6,7 @@ An index of the web apps and games I've built, each one served from its own sub-
 | --- | --- | --- |
 | `/` | This index page | this repo |
 | `/lander/` | Landed, the 2022 Three.js game | `../lander-web` |
+| `/neurons-to-attention/` | From one neuron to attention, an interactive AI explainer | `public/neurons-to-attention/` (static, no build) |
 
 The main site, [perdhevi.com](https://perdhevi.com), stays separate and links here.
 
@@ -57,3 +58,16 @@ default. No rewrite rules are needed.
    optional `thumbnail` (put the image in `public/thumbs/`), `needs`, `repo` (its path
    relative to this repo), `baseEnv` (the variable from step 1) and any extra `links`.
 3. Run `npm run build`.
+
+A plain static page with no build step can live in `public/<slug>/index.html` instead:
+add its `apps.json` entry without `repo` or `baseEnv`, and the build copies it as-is.
+
+## License
+
+[MIT](LICENSE): the index page, the build script and the static pages in `public/`
+(including *From one neuron to attention*).
+
+The apps built from other repos keep their own licences. Landed (`/lander/`) comes from
+`../lander-web` and is [LGPL-2.1](https://github.com/perdhevi/lander-web). It is copied into
+`dist/` at build time and is not stored in this repo. Fonts are loaded from Google Fonts
+under their own licences (SIL Open Font License) and are not bundled here.
