@@ -1,8 +1,9 @@
-// Builds every app listed in apps.json from its own repo and copies the output into
-// dist/<slug>/, so dist/ ends up holding the whole shelf.perdhevi.com site.
+// Builds every app listed in apps.json from its folder under apps/ and copies the output
+// into dist/<slug>/, so dist/ ends up holding the whole shelf.perdhevi.com site.
 //
-// Each app repo must already have its dependencies installed (npm install) and must
-// read its base path from the environment variable named by `baseEnv`.
+// Each app is its own npm project (own package.json and lockfile). Its dependencies are
+// installed with `npm ci` the first time, and it must read its base path from the
+// environment variable named by `baseEnv`.
 
 import { execSync } from 'node:child_process'
 import { cpSync, existsSync, readFileSync, rmSync } from 'node:fs'
@@ -19,31 +20,31 @@ if (!existsSync(resolve(outDir, 'index.html'))) {
 }
 
 for (const app of apps) {
-  // Apps without a repo are static pages kept in public/<slug>/; Vite already copied them.
-  if (!app.repo) {
+  // Apps without a dir are static pages kept in public/<slug>/; Vite already copied them.
+  if (!app.dir) {
     if (!existsSync(resolve(outDir, app.slug, 'index.html'))) {
-      console.error(`[${app.slug}] no repo and no public/${app.slug}/index.html`)
+      console.error(`[${app.slug}] no dir and no public/${app.slug}/index.html`)
       process.exit(1)
     }
     console.log(`\n[${app.slug}] static page from public/${app.slug}/`)
     continue
   }
-  const repo = resolve(root, app.repo)
-  if (!existsSync(resolve(repo, 'node_modules'))) {
-    console.error(`[${app.slug}] ${repo} has no node_modules; run "npm install" there first.`)
-    process.exit(1)
+  const appDir = resolve(root, app.dir)
+  if (!existsSync(resolve(appDir, 'node_modules'))) {
+    console.log(`\n[${app.slug}] installing dependencies in ${app.dir}`)
+    execSync('npm ci', { cwd: appDir, stdio: 'inherit' })
   }
 
   const base = `/${app.slug}/`
-  console.log(`\n[${app.slug}] building ${repo} with ${app.baseEnv}=${base}`)
+  console.log(`\n[${app.slug}] building ${app.dir} with ${app.baseEnv}=${base}`)
   execSync('npm run build', {
-    cwd: repo,
+    cwd: appDir,
     stdio: 'inherit',
     env: { ...process.env, [app.baseEnv]: base },
   })
 
   const target = resolve(outDir, app.slug)
   rmSync(target, { recursive: true, force: true })
-  cpSync(resolve(repo, 'dist'), target, { recursive: true })
+  cpSync(resolve(appDir, 'dist'), target, { recursive: true })
   console.log(`[${app.slug}] copied to dist/${app.slug}/`)
 }

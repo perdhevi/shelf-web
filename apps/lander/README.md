@@ -5,8 +5,10 @@ An astronaut crash-lands on a barren planet and has to find the scattered parts 
 communication module, carry them back to the antenna and send out an SOS. The game ends
 with a short outro and credits.
 
-It used to run on the home page of my personal site. This repo is the same game as a
-standalone Vite + TypeScript app, so it can be hosted on its own under a sub-path.
+It used to run on the home page of my personal site. This folder is the same game as a
+standalone Vite + TypeScript app, hosted at
+[shelf.perdhevi.com/lander/](https://shelf.perdhevi.com/lander/). The shelf's build
+(`npm run build` at the repo root) builds it; the commands below work on it alone.
 
 There's also a newer Unreal Engine remake: **[Landed on itch.io](https://perdhevi1.itch.io/landed)**.
 
@@ -27,7 +29,10 @@ scene once before using the keys.
 
 ## Run it
 
-You need Node.js 20.19+ or 22.12+ (required by Vite).
+To update the game and publish it on the shelf, follow
+[Updating Landed](../../README.md#updating-landed) in the shelf README. To work on the
+game alone, run these from this folder (`apps/lander/`). You need Node.js 20.19+ or
+22.12+ (required by Vite).
 
 ```sh
 npm install
@@ -81,10 +86,12 @@ src/styles/page.scss    page background and fallback styles
 
 ## History
 
-This repo was split out of my personal site repo (`Lander`) with `git filter-repo`, so the
-game files keep their original commit history. Up to the split, the game started from
+This game was split out of my personal site repo (`Lander`) with `git filter-repo` into a
+local `lander-web` repo, then moved into the shelf repo under `apps/lander/` with
+`git subtree`, so the game files keep their original commit history. Up to the split, the game started from
 `src/myThree/myThree.tsx`, which ran when the page loaded. It was replaced by `src/main.ts`.
 
 ## License
 
-[LGPL-2.1](LICENSE), carried over from the original repository.
+[LGPL-2.1](LICENSE), carried over from the original repository. This licence covers
+`apps/lander/` only; the rest of the shelf repo is MIT.

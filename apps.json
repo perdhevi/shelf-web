@@ -7,7 +7,7 @@
       "summary": "A stranded astronaut, a barren planet and a broken SOS beacon. Find the scattered parts of the communication module and carry them back to the antenna. This is the original 2022 version I built by hand while learning Three.js.",
       "thumbnail": "thumbs/lander.jpg",
       "needs": "WebGL · keyboard or mouse",
-      "repo": "../lander-web",
+      "dir": "apps/lander",
       "baseEnv": "LANDER_BASE",
       "links": [
         {
