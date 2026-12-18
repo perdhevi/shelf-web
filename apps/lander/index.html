@@ -18,6 +18,9 @@
   <body>
     <!-- The game finds these elements by class/id at start-up; keep the names as they are. -->
     <main class="lander-stage" aria-label="Interactive lander scene">
+      <!-- Back to the shelf index. Top right, clear of the map and compass (top left) and the controls (bottom). -->
+      <a class="back-to-shelf" href="../">← Shelf</a>
+
       <div id="app">
         <canvas class="webgl"> </canvas>
         <canvas class="compass"></canvas>
@@ -35,6 +38,12 @@
 
         <canvas class="frontCurtain"> </canvas>
       </div>
+
+      <!-- Start hint under the keyboard. main.ts shows it once the scene is running and hides it when the intro starts. -->
+      <button type="button" id="intro-hint" class="intro-hint" hidden>
+        <span class="intro-hint-title">Click or tap the keyboard to start</span>
+        <span class="intro-hint-sub">Landed (2022) · a lost astronaut on a barren planet</span>
+      </button>
     </main>
 
     <!-- Shown instead of the scene when WebGL is unavailable or the scene fails to start. -->

@@ -24,6 +24,23 @@ function showFallback(reason: unknown): void {
   document.getElementById('fallback')?.removeAttribute('hidden')
 }
 
+// The intro starts when the keyboard (the WebGL canvas) is clicked. Tell the player so,
+// and let the hint button start it too, for keyboard and screen-reader users.
+function showStartHint(canvas: HTMLCanvasElement): void {
+  const hint = document.getElementById('intro-hint')
+  if (!hint) return
+  canvas.style.cursor = 'pointer'
+  hint.removeAttribute('hidden')
+
+  const hide = () => {
+    canvas.style.cursor = ''
+    hint.classList.add('is-leaving')
+    window.setTimeout(() => hint.setAttribute('hidden', ''), 400)
+  }
+  canvas.addEventListener('click', hide, { once: true })
+  hint.addEventListener('click', () => canvas.dispatchEvent(new MouseEvent('click')), { once: true })
+}
+
 async function start(): Promise<void> {
   if (!hasWebGL()) {
     showFallback('WebGL is not available')
@@ -34,6 +51,7 @@ async function start(): Promise<void> {
     const { Experience } = await import('./myThree/Experience')
     const canvas = document.querySelector<HTMLCanvasElement>('canvas.webgl') ?? undefined
     new Experience(canvas)
+    if (canvas) showStartHint(canvas)
   } catch (err) {
     showFallback(err)
   }
