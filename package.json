@@ -1,0 +1,20 @@
+{
+  "name": "shelf-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "shelf.perdhevi.com: an index of the web apps I've built, each served from its own sub-path.",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc && vite build && node scripts/assemble-apps.mjs",
+    "build:index": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

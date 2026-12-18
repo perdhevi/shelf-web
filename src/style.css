@@ -1,0 +1,104 @@
+/* Same tokens as perdhevi.com (Lander: src/styles/modernist.css), trimmed to what this page uses. */
+:root {
+  --color-bg: #f3f2f2;
+  --color-surface: #eae9e9;
+  --color-text: #201e1d;
+  --color-accent: #ec3013;
+  --color-accent-600: #dd2b0f;
+  --color-neutral-700: #605d5d;
+  --color-neutral-800: #444141;
+  --rule: 2px solid var(--color-text);
+  --font: "Archivo", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+.site-header, .site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 22px 0;
+}
+.site-header { border-bottom: var(--rule); }
+.site-footer { border-top: var(--rule); margin-top: 96px; font-size: 14px; color: var(--color-neutral-700); }
+
+.wordmark { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; text-decoration: none; }
+
+.label-strong {
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--color-accent);
+}
+.label-strong:hover { text-decoration: underline; }
+
+.intro { padding: clamp(48px, 9vw, 112px) 0 40px; }
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 18px;
+}
+h1 {
+  font-size: clamp(44px, 8vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  margin: 0 0 24px;
+}
+.lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; max-width: 36em; margin: 0; color: var(--color-neutral-800); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+  border-top: var(--rule);
+  padding-top: 32px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+}
+.card-media { display: block; aspect-ratio: 16 / 9; background: #080808; overflow: hidden; }
+.card-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+.card:hover .card-media img { transform: scale(1.03); }
+
+.card-body { display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 24px; flex: 1; }
+.kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-neutral-700); }
+.card h2 { font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+.card h2 a { text-decoration: none; }
+.card h2 a:hover { color: var(--color-accent); }
+.card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--color-neutral-800); }
+.card .needs { font-size: 13px; color: var(--color-neutral-700); }
+
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: auto; padding-top: 12px; }
+.btn-primary {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 800;
+  padding: 11px 18px;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--color-accent-600); }

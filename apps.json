@@ -1,0 +1,17 @@
+{
+  "apps": [
+    {
+      "slug": "lander",
+      "title": "Landed",
+      "kicker": "2022 · Three.js · Web game",
+      "summary": "A stranded astronaut, a barren planet and a broken SOS beacon. Find the scattered parts of the communication module and carry them back to the antenna. This is the original 2022 version I built by hand while learning Three.js.",
+      "thumbnail": "thumbs/lander.jpg",
+      "needs": "WebGL · keyboard or mouse",
+      "repo": "../lander-web",
+      "baseEnv": "LANDER_BASE",
+      "links": [
+        { "href": "https://perdhevi1.itch.io/landed", "label": "Unreal remake on itch.io" }
+      ]
+    }
+  ]
+}
