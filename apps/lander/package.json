@@ -1,0 +1,25 @@
+{
+  "name": "lander-web",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
+  "description": "Landed (2022): a small Three.js game about a lost astronaut. Standalone build of the original web version.",
+  "license": "LGPL-2.1-only",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "pako": "2.0.4",
+    "three": "0.138.3"
+  },
+  "devDependencies": {
+    "@types/pako": "2.0.0",
+    "@types/three": "0.137.0",
+    "sass": "^1.109.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

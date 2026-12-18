@@ -1,0 +1,42 @@
+// Page shell for the standalone build. Scene and HUD styles stay in lander.scss.
+
+html, body {
+  margin: 0;
+  background: #080808; // same as .lander-stage on the old home page
+}
+
+.lander-stage {
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.fallback {
+  box-sizing: border-box;
+  max-width: 40em;
+  margin: 0 auto;
+  padding: 15vh 24px 48px;
+  color: #eee;
+  font-family: 'Roboto', Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+
+  h1 {
+    font-family: 'Coming Soon', cursive;
+    font-size: clamp(28px, 5vw, 44px);
+    margin: 0 0 16px;
+  }
+
+  a { color: cadetblue; }
+
+  .fallback-media {
+    margin: 24px 0;
+    aspect-ratio: 16 / 9;
+    border: 2px dashed #333;
+    border-radius: 12px;
+    overflow: hidden;
+
+    img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  }
+}
