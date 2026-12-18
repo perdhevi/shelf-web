@@ -122,7 +122,7 @@ export default class Resources extends EventEmitter {
             const res = (new Resources);
             console.log(path)
             let binary = pako.inflate(data);
-            let object = (res.loader.parse(binary.buffer, ''));
+            let object = (res.loader.parse(binary.buffer as ArrayBuffer, ''));
             onLoad.call(this, object);
         })
     }

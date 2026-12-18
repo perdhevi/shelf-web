@@ -105,7 +105,7 @@ export default class World {
                 //const res = (new Resources);
                 //console.log(path)
                 let binary = pako.inflate(data);
-                let object = (loader.parse(binary.buffer, ''));
+                let object = (loader.parse(binary.buffer as ArrayBuffer, ''));
 
             object.position.x = 0.25;
             object.position.y = 0;
@@ -127,7 +127,7 @@ export default class World {
         .then(data => {
             console.log('loading', shipFBXURL);
             let binary = pako.inflate(data);
-            let object = (loader.parse(binary.buffer, ''));    
+            let object = (loader.parse(binary.buffer as ArrayBuffer, ''));    
             object.scale.set(0.01, 0.01, 0.01);
             this.ship = object;
 
